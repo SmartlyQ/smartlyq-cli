@@ -366,6 +366,30 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq edits update <uid> --data <json>` | `PATCH /edits/{uid}` | Update a video edit |
 | `smartlyq edits export <uid>` | `POST /edits/{uid}/export` | Export a video edit |
 
+### Funnels
+
+| Command | Endpoint | Description |
+| --- | --- | --- |
+| `smartlyq funnels list [--query <query>]` | `GET /funnels` | List funnels |
+| `smartlyq funnels create --data <json>` | `POST /funnels` | Create a funnel |
+| `smartlyq funnels list-templates` | `GET /funnels/templates` | List funnel templates |
+| `smartlyq funnels list-forms` | `GET /funnels/forms` | List forms to place on steps |
+| `smartlyq funnels get <hash>` | `GET /funnels/{hash}` | Get a funnel |
+| `smartlyq funnels update <hash> --data <json>` | `PATCH /funnels/{hash}` | Update a funnel |
+| `smartlyq funnels delete <hash>` | `DELETE /funnels/{hash}` | Delete a funnel |
+| `smartlyq funnels get-preview-link <hash>` | `GET /funnels/{hash}/preview-link` | Get the funnel's preview links |
+| `smartlyq funnels list-steps <hash>` | `GET /funnels/{hash}/steps` | List a funnel's steps |
+| `smartlyq funnels create-step <hash> --data <json>` | `POST /funnels/{hash}/steps` | Add a step |
+| `smartlyq funnels reorder-steps <hash> --data <json>` | `POST /funnels/{hash}/steps/reorder` | Reorder steps |
+| `smartlyq funnels get-step <hash> <step-id>` | `GET /funnels/{hash}/steps/{step_id}` | Get a step |
+| `smartlyq funnels update-step <hash> <step-id> --data <json>` | `PATCH /funnels/{hash}/steps/{step_id}` | Update a step |
+| `smartlyq funnels delete-step <hash> <step-id>` | `DELETE /funnels/{hash}/steps/{step_id}` | Delete a step |
+| `smartlyq funnels set-step-content <hash> <step-id> --data <json>` | `PUT /funnels/{hash}/steps/{step_id}/content` | Set a step's page |
+| `smartlyq funnels get-stats <hash> [--query <query>]` | `GET /funnels/{hash}/stats` | Get funnel stats |
+| `smartlyq funnels list-step-versions <hash> <step-id>` | `GET /funnels/{hash}/steps/{step_id}/versions` | List a step's versions |
+| `smartlyq funnels restore-step-version <hash> <step-id> <version-id>` | `POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore` | Restore a step version |
+| `smartlyq funnels copy-from-urls --data <json>` | `POST /funnels/copy-from-urls` | Copy a funnel from page addresses |
+
 ### Images
 
 | Command | Endpoint | Description |
@@ -611,6 +635,27 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq webhooks list-logs [--query <query>]` | `GET /webhooks/logs` | List webhook delivery logs |
 | `smartlyq webhooks test <id>` | `POST /webhooks/{id}/test` | Send test webhook |
 | `smartlyq webhooks replay-delivery <id>` | `POST /webhooks/deliveries/{id}/replay` | Replay a webhook delivery |
+
+### Websites
+
+| Command | Endpoint | Description |
+| --- | --- | --- |
+| `smartlyq websites list [--query <query>]` | `GET /websites` | List websites |
+| `smartlyq websites create --data <json>` | `POST /websites` | Create a website |
+| `smartlyq websites list-templates` | `GET /websites/templates` | List website templates |
+| `smartlyq websites list-forms` | `GET /websites/forms` | List forms to place on pages |
+| `smartlyq websites get <hash>` | `GET /websites/{hash}` | Get a website |
+| `smartlyq websites update <hash> --data <json>` | `PATCH /websites/{hash}` | Update a website |
+| `smartlyq websites delete <hash>` | `DELETE /websites/{hash}` | Delete a website |
+| `smartlyq websites get-preview-link <hash>` | `GET /websites/{hash}/preview-link` | Get the website's preview links |
+| `smartlyq websites list-pages <hash>` | `GET /websites/{hash}/pages` | List a website's pages |
+| `smartlyq websites create-page <hash> --data <json>` | `POST /websites/{hash}/pages` | Add a page |
+| `smartlyq websites reorder-pages <hash> --data <json>` | `POST /websites/{hash}/pages/reorder` | Reorder pages |
+| `smartlyq websites get-page <hash> <page-id>` | `GET /websites/{hash}/pages/{page_id}` | Get a page |
+| `smartlyq websites update-page <hash> <page-id> --data <json>` | `PATCH /websites/{hash}/pages/{page_id}` | Update a page |
+| `smartlyq websites delete-page <hash> <page-id>` | `DELETE /websites/{hash}/pages/{page_id}` | Delete a page |
+| `smartlyq websites set-page-content <hash> <page-id> --data <json>` | `PUT /websites/{hash}/pages/{page_id}/content` | Set a page's page |
+| `smartlyq websites set-home-page <hash> <page-id>` | `POST /websites/{hash}/pages/{page_id}/home` | Make a page the home page |
 
 ### WhatsApp
 

@@ -1378,6 +1378,141 @@ describe('edits', () => {
   });
 });
 
+describe('funnels', () => {
+  it('smartlyq funnels list -> GET /funnels', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'list'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels');
+  });
+
+  it('smartlyq funnels create -> POST /funnels', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'create'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels');
+  });
+
+  it('smartlyq funnels list-templates -> GET /funnels/templates', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'listTemplates'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/templates');
+  });
+
+  it('smartlyq funnels list-forms -> GET /funnels/forms', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'listForms'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/forms');
+  });
+
+  it('smartlyq funnels get -> GET /funnels/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'get'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('smartlyq funnels update -> PATCH /funnels/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'update'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('smartlyq funnels delete -> DELETE /funnels/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'delete'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('smartlyq funnels get-preview-link -> GET /funnels/{hash}/preview-link', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'getPreviewLink'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/preview-link');
+  });
+
+  it('smartlyq funnels list-steps -> GET /funnels/{hash}/steps', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'listSteps'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps');
+  });
+
+  it('smartlyq funnels create-step -> POST /funnels/{hash}/steps', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'createStep'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps');
+  });
+
+  it('smartlyq funnels reorder-steps -> POST /funnels/{hash}/steps/reorder', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'reorderSteps'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/reorder');
+  });
+
+  it('smartlyq funnels get-step -> GET /funnels/{hash}/steps/{step_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'getStep'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('smartlyq funnels update-step -> PATCH /funnels/{hash}/steps/{step_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'updateStep'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('smartlyq funnels delete-step -> DELETE /funnels/{hash}/steps/{step_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'deleteStep'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('smartlyq funnels set-step-content -> PUT /funnels/{hash}/steps/{step_id}/content', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'setStepContent'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PUT');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/content');
+  });
+
+  it('smartlyq funnels get-stats -> GET /funnels/{hash}/stats', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'getStats'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/stats');
+  });
+
+  it('smartlyq funnels list-step-versions -> GET /funnels/{hash}/steps/{step_id}/versions', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'listStepVersions'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/versions');
+  });
+
+  it('smartlyq funnels restore-step-version -> POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'restoreStepVersion'), ['test-id', 'test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/versions/test-id/restore');
+  });
+
+  it('smartlyq funnels copy-from-urls -> POST /funnels/copy-from-urls', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('funnels', 'copyFromUrls'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/copy-from-urls');
+  });
+});
+
 describe('images', () => {
   it('smartlyq images generate -> POST /images/generate', async () => {
     const { fetchImpl, calls } = mockFetch();
@@ -2668,6 +2803,120 @@ describe('webhooks', () => {
     await dispatch(cmd('webhooks', 'replayDelivery'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
     expect(calls[0].method).toBe('POST');
     expect(calls[0].path).toBe('/webhooks/deliveries/test-id/replay');
+  });
+});
+
+describe('websites', () => {
+  it('smartlyq websites list -> GET /websites', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'list'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites');
+  });
+
+  it('smartlyq websites create -> POST /websites', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'create'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites');
+  });
+
+  it('smartlyq websites list-templates -> GET /websites/templates', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'listTemplates'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/templates');
+  });
+
+  it('smartlyq websites list-forms -> GET /websites/forms', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'listForms'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/forms');
+  });
+
+  it('smartlyq websites get -> GET /websites/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'get'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('smartlyq websites update -> PATCH /websites/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'update'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('smartlyq websites delete -> DELETE /websites/{hash}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'delete'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('smartlyq websites get-preview-link -> GET /websites/{hash}/preview-link', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'getPreviewLink'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/preview-link');
+  });
+
+  it('smartlyq websites list-pages -> GET /websites/{hash}/pages', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'listPages'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/pages');
+  });
+
+  it('smartlyq websites create-page -> POST /websites/{hash}/pages', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'createPage'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages');
+  });
+
+  it('smartlyq websites reorder-pages -> POST /websites/{hash}/pages/reorder', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'reorderPages'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages/reorder');
+  });
+
+  it('smartlyq websites get-page -> GET /websites/{hash}/pages/{page_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'getPage'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('smartlyq websites update-page -> PATCH /websites/{hash}/pages/{page_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'updatePage'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('smartlyq websites delete-page -> DELETE /websites/{hash}/pages/{page_id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'deletePage'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('smartlyq websites set-page-content -> PUT /websites/{hash}/pages/{page_id}/content', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'setPageContent'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PUT');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id/content');
+  });
+
+  it('smartlyq websites set-home-page -> POST /websites/{hash}/pages/{page_id}/home', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('websites', 'setHomePage'), ['test-id', 'test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id/home');
   });
 });
 
