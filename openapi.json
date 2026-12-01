@@ -42888,7 +42888,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
+                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
                   }
                 },
                 "required": [
@@ -42922,6 +42922,13 @@
                           "additionalProperties": {
                             "type": "integer"
                           }
+                        },
+                        "iframes_removed_hosts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder."
                         },
                         "notes": {
                           "type": "array",
@@ -43317,7 +43324,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
+                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
                   }
                 }
               }
@@ -43348,6 +43355,13 @@
                           "additionalProperties": {
                             "type": "integer"
                           }
+                        },
+                        "iframes_removed_hosts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder."
                         },
                         "notes": {
                           "type": "array",
@@ -44226,7 +44240,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
+                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
                   }
                 },
                 "required": [
@@ -44260,6 +44274,13 @@
                           "additionalProperties": {
                             "type": "integer"
                           }
+                        },
+                        "iframes_removed_hosts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder."
                         },
                         "notes": {
                           "type": "array",
@@ -44649,7 +44670,7 @@
                   },
                   "url": {
                     "type": "string",
-                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
+                    "description": "Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget)."
                   }
                 }
               }
@@ -44680,6 +44701,13 @@
                           "additionalProperties": {
                             "type": "integer"
                           }
+                        },
+                        "iframes_removed_hosts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder."
                         },
                         "notes": {
                           "type": "array",
@@ -44794,7 +44822,7 @@
         ],
         "summary": "Copy a funnel from page addresses",
         "operationId": "copyFunnelFromUrls",
-        "description": "Creates a funnel with one step per address, in order (up to 15). Each step's type is guessed from its address and its page (checkout -> order; upsell, one time offer, special offer, bundle -> upsell; last chance, wait, before you go -> downsell; thank you, confirmation -> thank_you; the first page with an email form and no price -> optin, with a price or long copy -> sales, a video first -> vsl), with a confidence and the words that decided it: show these to the person and correct a wrong type with PATCH .../steps/{step_id}. Buttons are wired: a button to one of the copied addresses goes to that step; \"yes\" -> the next step (on an upsell followed by a downsell, past the downsell); \"no thanks\" on an upsell -> the following downsell, else the next step; on a downsell both -> the step after. Every page follows the same rules as PUT .../content: videos copied within the limits (3 a page, 1 GB each, 5 GB a day per workspace), forms left out, custom code removed, order steps without a product (needs_product). Each address counts as one page change and one page copy; both are checked before anything is created. Nothing is published. Requires scope `funnels:write`.",
+        "description": "Creates a funnel with one step per address, in order (up to 15). Each step's type is guessed from its address and its page (checkout -> order; upsell, one time offer, special offer, bundle -> upsell; last chance, wait, before you go -> downsell; thank you, confirmation -> thank_you; the first page with an email form and no price -> optin, with a price or long copy -> sales, a video first -> vsl), with a confidence and the words that decided it: show these to the person and correct a wrong type with PATCH .../steps/{step_id}. Buttons are wired: a button to one of the copied addresses goes to that step; \"yes\" -> the next step (on an upsell followed by a downsell, past the downsell); \"no thanks\" on an upsell -> the following downsell, else the next step; on a downsell both -> the step after. Every page follows the same rules as PUT .../content: videos copied within the limits (40 a page, 1 GB each, 5 GB a day per workspace), forms left out, custom code removed, order steps without a product (needs_product). Each address counts as one page change and one page copy; both are checked before anything is created. Numbered addresses count (upsell2 is an upsell) and Greek wording is understood (Τελευταία ευκαιρία, Ευχαριστούμε, Όχι ευχαριστώ...). On an upsell or downsell, a button that opens the page's own checkout (an in-page link such as #popup_checkout_...) or points elsewhere on the copied site is its \"yes\". The request has about 100 seconds: every page keeps a few seconds for the pages after it, a page short of time keeps its videos on their source, and pages that do not fit are listed in not_copied with the reason \"time ran out\" - add each one with add_funnel_step (url), one call per page; pages listed as \"could not be read\" (blocked, missing, fetch error) would fail again, so do not retry them - tell the person. Nothing is published. Requires scope `funnels:write`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -44887,7 +44915,7 @@
                               },
                               "buttons": {
                                 "type": "object",
-                                "description": "to_next, decline, to_copied_page, left_alone, decline_text_links (text links that read like a decline, to check in the builder)."
+                                "description": "to_next, decline, to_copied_page, to_order_form (on a page with an order form, buy buttons scroll to that form instead of skipping payment), kept (buttons the importer already set: a one-click upsell, a step, a popup), left_alone, decline_text_links (text links that read like a decline, to check in the builder)."
                               },
                               "needs_product": {
                                 "type": "boolean",
@@ -44901,6 +44929,13 @@
                                 "additionalProperties": {
                                   "type": "integer"
                                 }
+                              },
+                              "iframes_removed_hosts": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Sites of embedded frames removed from this step (at most 10)."
                               }
                             }
                           }
