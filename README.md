@@ -428,8 +428,6 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq media delete <media-id>` | `DELETE /media/{media_id}` | Delete media |
 | `smartlyq media get-upload-url --data <json>` | `POST /media/upload-url` | Get presigned upload URL |
 | `smartlyq media confirm-upload <media-id>` | `POST /media/{media_id}/confirm` | Confirm a presigned upload |
-| `smartlyq media create-upload-link` | `POST /media/upload-links` | Create an upload link |
-| `smartlyq media get-upload-link <id>` | `GET /media/upload-links/{id}` | Get the files of an upload link |
 | `smartlyq media upload-direct --data <json>` | `POST /media/upload-direct` | Upload a file directly |
 
 ### Presentations
