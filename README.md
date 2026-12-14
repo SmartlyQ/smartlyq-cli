@@ -107,6 +107,8 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads pause-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `smartlyq ads resume-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |
 | `smartlyq ads duplicate-set <id>` | `POST /ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
+| `smartlyq ads create-set <id> --data <json>` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
+| `smartlyq ads get-launch <id>` | `GET /ads/launches/{id}` | Get an ad launch |
 | `smartlyq ads archive-set <id>` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `smartlyq ads list [--query <query>]` | `GET /ads/ads` | List ads |
 | `smartlyq ads get <id>` | `GET /ads/ads/{id}` | Get an ad |

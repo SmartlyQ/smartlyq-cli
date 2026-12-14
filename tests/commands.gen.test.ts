@@ -165,6 +165,20 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ad-sets/test-id/duplicate');
   });
 
+  it('smartlyq ads create-set -> POST /ads/ad-sets/{id}/ads', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'createSet'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/ad-sets/test-id/ads');
+  });
+
+  it('smartlyq ads get-launch -> GET /ads/launches/{id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'getLaunch'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/launches/test-id');
+  });
+
   it('smartlyq ads archive-set -> POST /ads/ad-sets/{id}/archive', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'archiveSet'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
