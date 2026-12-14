@@ -111,7 +111,10 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads get-launch <id>` | `GET /ads/launches/{id}` | Get an ad launch |
 | `smartlyq ads archive-set <id>` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `smartlyq ads list [--query <query>]` | `GET /ads/ads` | List ads |
+| `smartlyq ads list-media [--query <query>]` | `GET /ads/media` | List the Meta media library |
+| `smartlyq ads upload-media --data <json>` | `POST /ads/media` | Save to the Meta media library |
 | `smartlyq ads get <id>` | `GET /ads/ads/{id}` | Get an ad |
+| `smartlyq ads update <id> --data <json>` | `PATCH /ads/ads/{id}` | Change an ad |
 | `smartlyq ads delete <id>` | `DELETE /ads/ads/{id}` | Delete an ad |
 | `smartlyq ads pause <id> [--data <json>]` | `POST /ads/ads/{id}/pause` | Pause an ad |
 | `smartlyq ads resume <id> [--data <json>]` | `POST /ads/ads/{id}/resume` | Resume an ad |
@@ -424,6 +427,8 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq media delete <media-id>` | `DELETE /media/{media_id}` | Delete media |
 | `smartlyq media get-upload-url --data <json>` | `POST /media/upload-url` | Get presigned upload URL |
 | `smartlyq media confirm-upload <media-id>` | `POST /media/{media_id}/confirm` | Confirm a presigned upload |
+| `smartlyq media create-upload-link` | `POST /media/upload-links` | Create an upload link |
+| `smartlyq media get-upload-link <id>` | `GET /media/upload-links/{id}` | Get the files of an upload link |
 | `smartlyq media upload-direct --data <json>` | `POST /media/upload-direct` | Upload a file directly |
 
 ### Presentations

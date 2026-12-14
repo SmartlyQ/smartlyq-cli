@@ -193,10 +193,31 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ads');
   });
 
+  it('smartlyq ads list-media -> GET /ads/media', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'listMedia'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/media');
+  });
+
+  it('smartlyq ads upload-media -> POST /ads/media', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'uploadMedia'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/media');
+  });
+
   it('smartlyq ads get -> GET /ads/ads/{id}', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'get'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
     expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/ads/test-id');
+  });
+
+  it('smartlyq ads update -> PATCH /ads/ads/{id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'update'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
     expect(calls[0].path).toBe('/ads/ads/test-id');
   });
 
@@ -1623,6 +1644,20 @@ describe('media', () => {
     await dispatch(cmd('media', 'confirmUpload'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
     expect(calls[0].method).toBe('POST');
     expect(calls[0].path).toBe('/media/test-id/confirm');
+  });
+
+  it('smartlyq media create-upload-link -> POST /media/upload-links', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('media', 'createUploadLink'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/media/upload-links');
+  });
+
+  it('smartlyq media get-upload-link -> GET /media/upload-links/{id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('media', 'getUploadLink'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/media/upload-links/test-id');
   });
 
   it('smartlyq media upload-direct -> POST /media/upload-direct', async () => {
