@@ -103,6 +103,7 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads bulk-campaign-status --data <json>` | `POST /ads/campaigns/bulk-status` | Bulk pause/resume campaigns |
 | `smartlyq ads list-sets [--query <query>]` | `GET /ads/ad-sets` | List ad sets |
 | `smartlyq ads get-set <id>` | `GET /ads/ad-sets/{id}` | Get an ad set |
+| `smartlyq ads update-set <id> --data <json>` | `PATCH /ads/ad-sets/{id}` | Update an ad set |
 | `smartlyq ads delete-set <id>` | `DELETE /ads/ad-sets/{id}` | Delete an ad set |
 | `smartlyq ads pause-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `smartlyq ads resume-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |

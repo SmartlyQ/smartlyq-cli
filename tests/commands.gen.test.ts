@@ -137,6 +137,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ad-sets/test-id');
   });
 
+  it('smartlyq ads update-set -> PATCH /ads/ad-sets/{id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'updateSet'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/ads/ad-sets/test-id');
+  });
+
   it('smartlyq ads delete-set -> DELETE /ads/ad-sets/{id}', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'deleteSet'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
