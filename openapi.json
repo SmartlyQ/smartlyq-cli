@@ -36342,7 +36342,7 @@
                       "properties": {
                         "label": {
                           "type": "string",
-                          "maxLength": 25,
+                          "maxLength": 60,
                           "example": "Spring sale"
                         },
                         "url": {
@@ -36351,7 +36351,7 @@
                         }
                       }
                     },
-                    "description": "Up to 4 links shown under the ad, each with its own label (at most 25 characters). For all ads of this call; single image or video ads only, without a story version or cards."
+                    "description": "Up to 4 links shown under the ad, each with its own label (at most 60 characters). For all ads of this call; single image or video ads only, without a story version or cards."
                   },
                   "page_id": {
                     "type": "string",
@@ -37677,7 +37677,7 @@
                       "properties": {
                         "label": {
                           "type": "string",
-                          "maxLength": 25,
+                          "maxLength": 60,
                           "example": "Spring sale"
                         },
                         "url": {
@@ -37686,7 +37686,7 @@
                         }
                       }
                     },
-                    "description": "Replaces the ad's sitelinks; an empty list removes them; leave it out to keep them. Single image or video ads only."
+                    "description": "Replaces the ad's sitelinks with up to 4 (labels at most 60 characters); an empty list removes them; leave it out to keep them, also more than 4 set in Ads Manager. Single image or video ads only."
                   },
                   "name": {
                     "type": "string",

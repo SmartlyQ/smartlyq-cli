@@ -137,6 +137,7 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads sync-accounts` | `POST /ads/sync` | Trigger an account sync |
 | `smartlyq ads analytics [--query <query>]` | `GET /ads/analytics` | Ads performance analytics |
 | `smartlyq ads targeting-search [--query <query>]` | `GET /ads/targeting-search` | Search Meta interest targeting |
+| `smartlyq ads list-pages [--query <query>]` | `GET /ads/pages` | List the Facebook Pages of an ad account |
 | `smartlyq ads list-page-posts <page-id> [--query <query>]` | `GET /ads/pages/{page_id}/posts` | List a Page's organic posts |
 
 ### AI Captain

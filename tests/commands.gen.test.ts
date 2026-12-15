@@ -375,6 +375,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/targeting-search');
   });
 
+  it('smartlyq ads list-pages -> GET /ads/pages', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'listPages'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/pages');
+  });
+
   it('smartlyq ads list-page-posts -> GET /ads/pages/{page_id}/posts', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'listPagePosts'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
