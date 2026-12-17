@@ -136,6 +136,7 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads list-audit-log [--query <query>]` | `GET /ads/audit-log` | List audit log entries |
 | `smartlyq ads audience-estimate --data <json>` | `POST /ads/estimate` | Audience-size estimate |
 | `smartlyq ads sync-accounts` | `POST /ads/sync` | Trigger an account sync |
+| `smartlyq ads get-results [--query <query>]` | `GET /ads/results` | Rank results over any dates or all time |
 | `smartlyq ads analytics [--query <query>]` | `GET /ads/analytics` | Ads performance analytics |
 | `smartlyq ads targeting-search [--query <query>]` | `GET /ads/targeting-search` | Search Meta interest targeting |
 | `smartlyq ads list-pages [--query <query>]` | `GET /ads/pages` | List the Facebook Pages of an ad account |

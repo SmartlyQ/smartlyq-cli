@@ -368,6 +368,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/sync');
   });
 
+  it('smartlyq ads get-results -> GET /ads/results', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'getResults'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/results');
+  });
+
   it('smartlyq ads analytics -> GET /ads/analytics', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'analytics'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
