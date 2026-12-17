@@ -99,6 +99,7 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads pause-campaign <id> [--data <json>]` | `POST /ads/campaigns/{id}/pause` | Pause a campaign |
 | `smartlyq ads resume-campaign <id> [--data <json>]` | `POST /ads/campaigns/{id}/resume` | Resume a campaign |
 | `smartlyq ads duplicate-campaign <id>` | `POST /ads/campaigns/{id}/duplicate` | Duplicate a campaign |
+| `smartlyq ads create-ad-set <id> --data <json>` | `POST /ads/campaigns/{id}/ad-sets` | Add an ad set to a campaign |
 | `smartlyq ads archive-campaign <id>` | `POST /ads/campaigns/{id}/archive` | Archive a campaign |
 | `smartlyq ads bulk-campaign-status --data <json>` | `POST /ads/campaigns/bulk-status` | Bulk pause/resume campaigns |
 | `smartlyq ads list-sets [--query <query>]` | `GET /ads/ad-sets` | List ad sets |
@@ -108,7 +109,7 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads pause-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `smartlyq ads resume-set <id> [--data <json>]` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |
 | `smartlyq ads duplicate-set <id>` | `POST /ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
-| `smartlyq ads create-set <id> --data <json>` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
+| `smartlyq ads create-ad-set-ads <id> --data <json>` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
 | `smartlyq ads get-launch <id>` | `GET /ads/launches/{id}` | Get an ad launch |
 | `smartlyq ads archive-set <id>` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `smartlyq ads list [--query <query>]` | `GET /ads/ads` | List ads |
