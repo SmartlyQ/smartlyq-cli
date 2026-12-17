@@ -115,7 +115,8 @@ describe('config file and API key precedence', () => {
     const path = storeApiKey('sqk_test_xxxxxxxxxxxx');
     expect(path).toBe(configPath());
     expect(existsSync(path)).toBe(true);
-    expect(statSync(path).mode & 0o777).toBe(0o600);
+    // Windows has no POSIX permission bits (every file reads 0o666 there).
+    if (process.platform !== 'win32') expect(statSync(path).mode & 0o777).toBe(0o600);
     expect(readStoredApiKey()).toBe('sqk_test_xxxxxxxxxxxx');
     expect(JSON.parse(readFileSync(path, 'utf8')).apiKey).toBe('sqk_test_xxxxxxxxxxxx');
   });
