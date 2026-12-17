@@ -1893,9 +1893,9 @@
                   "depth": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 100,
+                    "maximum": 30,
                     "default": 10,
-                    "description": "Number of results to fetch."
+                    "description": "Number of results to fetch, up to 30 (Google shows at most 3 pages without signing in). A higher value is treated as 30."
                   }
                 }
               }
