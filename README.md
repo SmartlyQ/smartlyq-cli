@@ -473,6 +473,9 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | --- | --- | --- |
 | `smartlyq seo keyword-research --data <json>` | `POST /seo/keyword-research` | Keyword research |
 | `smartlyq seo serp --data <json>` | `POST /seo/serp` | Live SERP lookup |
+| `smartlyq seo youtube-serp --data <json>` | `POST /seo/youtube-serp` | YouTube search results |
+| `smartlyq seo youtube-video --data <json>` | `POST /seo/youtube-video` | YouTube video details |
+| `smartlyq seo youtube-subtitles --data <json>` | `POST /seo/youtube-subtitles` | YouTube video transcript |
 | `smartlyq seo keyword-difficulty --data <json>` | `POST /seo/keyword-difficulty` | Keyword difficulty |
 | `smartlyq seo ranked-keywords --data <json>` | `POST /seo/ranked-keywords` | Ranked keywords (rank tracking) |
 | `smartlyq seo domain-overview --data <json>` | `POST /seo/domain-overview` | Domain rank overview |

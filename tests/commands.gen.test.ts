@@ -1836,6 +1836,27 @@ describe('seo', () => {
     expect(calls[0].path).toBe('/seo/serp');
   });
 
+  it('smartlyq seo youtube-serp -> POST /seo/youtube-serp', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('seo', 'youtubeSerp'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-serp');
+  });
+
+  it('smartlyq seo youtube-video -> POST /seo/youtube-video', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('seo', 'youtubeVideo'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-video');
+  });
+
+  it('smartlyq seo youtube-subtitles -> POST /seo/youtube-subtitles', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('seo', 'youtubeSubtitles'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-subtitles');
+  });
+
   it('smartlyq seo keyword-difficulty -> POST /seo/keyword-difficulty', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('seo', 'keywordDifficulty'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
