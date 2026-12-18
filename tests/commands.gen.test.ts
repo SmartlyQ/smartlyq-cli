@@ -2386,6 +2386,13 @@ describe('social', () => {
     expect(calls[0].path).toBe('/social/posts/test-id/update-metadata');
   });
 
+  it('smartlyq social get-post-youtube-metadata -> GET /social/posts/{post_id}/youtube-metadata', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('social', 'getPostYoutubeMetadata'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/social/posts/test-id/youtube-metadata');
+  });
+
   it('smartlyq social sync-external-posts -> POST /social/posts/sync-external', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('social', 'syncExternalPosts'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
