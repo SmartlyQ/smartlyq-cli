@@ -125,6 +125,8 @@ Full request/response documentation lives at [docs.smartlyq.com](https://docs.sm
 | `smartlyq ads list-audiences [--query <query>]` | `GET /ads/audiences` | List audiences |
 | `smartlyq ads create-audience --data <json>` | `POST /ads/audiences` | Create an audience |
 | `smartlyq ads list-pixels [--query <query>]` | `GET /ads/pixels` | List pixels / conversion destinations |
+| `smartlyq ads create-pixel --data <json>` | `POST /ads/pixels` | Create a Meta pixel |
+| `smartlyq ads get-pixel <id> [--query <query>]` | `GET /ads/pixels/{id}` | Get one pixel with its events |
 | `smartlyq ads list-lead-forms [--query <query>]` | `GET /ads/lead-forms` | List lead forms |
 | `smartlyq ads create-lead-form --data <json>` | `POST /ads/lead-forms` | Create a lead form |
 | `smartlyq ads list-creatives [--query <query>]` | `GET /ads/creatives` | List creatives |

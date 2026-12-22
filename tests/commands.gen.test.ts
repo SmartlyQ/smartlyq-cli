@@ -291,6 +291,20 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/pixels');
   });
 
+  it('smartlyq ads create-pixel -> POST /ads/pixels', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'createPixel'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx', data: '{}' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/pixels');
+  });
+
+  it('smartlyq ads get-pixel -> GET /ads/pixels/{id}', async () => {
+    const { fetchImpl, calls } = mockFetch();
+    await dispatch(cmd('ads', 'getPixel'), ['test-id'], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/pixels/test-id');
+  });
+
   it('smartlyq ads list-lead-forms -> GET /ads/lead-forms', async () => {
     const { fetchImpl, calls } = mockFetch();
     await dispatch(cmd('ads', 'listLeadForms'), [], { apiKey: 'sqk_test_xxxxxxxxxxxx' }, { fetch: fetchImpl, maxRetries: 0 });

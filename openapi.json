@@ -18544,7 +18544,7 @@
         "tags": [
           "Social"
         ],
-        "description": "Your own post, or any post in the workspace when the key's creator is the owner or an admin; a post you can see but not change answers 403 NOT_YOUR_POST, one you cannot see 404. Delete a PUBLISHED post from its native platforms while keeping the SmartlyQ record. The post becomes `unpublished` only when no copy of it is left live on any platform; until then it keeps its status, and `results` and `still_live` say exactly which copies were removed and which are still up, and why. Optional `platforms` restricts which networks are removed. Supported for deletion: Threads, Facebook, LinkedIn, YouTube, X/Twitter, Pinterest, Tumblr, Bluesky, Google Business (Instagram, TikTok and Snapchat expose no delete API - those targets are reported as skipped). Every copy that is gone (deleted, or already gone on the platform) is recorded, even when another delete fails: its link leaves `post_urls` and its account shows `removed` in `results`. A failed delete answers `PLATFORM_DELETE_FAILED` with the same `status`, `results` and `still_live` in `details`; call unpublish again to remove the rest. A copy already gone on the platform counts as removed (Facebook, LinkedIn, YouTube, Google Business). A copy we never received an id for (some Facebook Reels report no id) cannot be removed through the API and is not listed. Drafts and scheduled posts should use `DELETE /social/posts/{post_id}` instead. Requires scope `social:write`.",
+        "description": "Your own post, or any post in the workspace when the key's creator is the owner or an admin; a post you can see but not change answers 403 NOT_YOUR_POST, one you cannot see 404. Delete a PUBLISHED post from its native platforms while keeping the SmartlyQ record. The post becomes `unpublished` only when no copy of it is left live on any platform; until then it keeps its status, and `results` and `still_live` say exactly which copies were removed and which are still up, and why. Optional `platforms` restricts which networks are removed. Supported for deletion: Threads, Facebook, LinkedIn, YouTube, X/Twitter, Pinterest, Tumblr, Bluesky, Google Business (Instagram, TikTok and Snapchat expose no delete API - those targets are reported as skipped). Every copy that is gone (deleted, or already gone on the platform) is recorded, even when another delete fails: its link leaves `post_urls` and its account shows `removed` in `results`. A failed delete answers `PLATFORM_DELETE_FAILED` with the same `status`, `results` and `still_live` in `details`; call unpublish again to remove the rest. A Threads account connected without permission to delete posts (the person unticked it when connecting) fails before anything is sent to Threads, with `details.failures.threads` = `missing_permission`: reconnect the account and allow deleting posts, then unpublish again. A copy already gone on the platform counts as removed (Facebook, LinkedIn, YouTube, Google Business). A copy we never received an id for (some Facebook Reels report no id) cannot be removed through the API and is not listed. Drafts and scheduled posts should use `DELETE /social/posts/{post_id}` instead. Requires scope `social:write`.",
         "parameters": [
           {
             "name": "post_id",
@@ -39775,12 +39775,109 @@
         "x-scopes": [
           "ads:read"
         ]
+      },
+      "post": {
+        "summary": "Create a Meta pixel",
+        "operationId": "createAdPixel",
+        "x-scopes": [
+          "ads:write"
+        ],
+        "tags": [
+          "Ads"
+        ],
+        "description": "Makes a new Meta pixel in one of the ad accounts the workspace tracks. It also shows in Meta Events Manager. Putting it on funnels, websites and stores is done in the app (Ad Manager > Pixels). The person who owns the API key must be an owner or admin of the workspace. Requires scope `ads:write`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ad_account_id",
+                  "name"
+                ],
+                "properties": {
+                  "ad_account_id": {
+                    "type": "string",
+                    "example": "act_123456789",
+                    "description": "A Meta ad account the workspace tracks (with or without `act_`)."
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "example": "Main Store Pixel"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The pixel was made",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "123456789012345",
+                          "description": "Meta's pixel id (platform_pixel_id in GET /ads/pixels)."
+                        },
+                        "local_id": {
+                          "type": "integer",
+                          "example": 9001,
+                          "description": "Its id in GET /ads/pixels and GET /ads/pixels/{id}. 0 when our list could not save it yet; the next sync adds it."
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Main Store Pixel"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/RequestMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "description": "Meta did not answer, so the pixel may have been made. Look for it in GET /ads/pixels after the next sync; create it again only if it is not there. `retryable` is false."
+          }
+        }
       }
     },
     "/ads/pixels/{id}": {
       "get": {
         "summary": "Get one pixel with its events",
         "operationId": "getAdPixel",
+        "x-scopes": [
+          "ads:read"
+        ],
         "tags": [
           "Ads"
         ],
